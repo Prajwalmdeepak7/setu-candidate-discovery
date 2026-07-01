@@ -21,7 +21,6 @@ sys.path.insert(0, PROJECT_ROOT)
 
 from src.pipeline import run_pipeline, parse_job_description
 from src.scoring.scoring_engine import load_weights
-from src.data_generator = None # Handled via demo mode fallback
 
 # Page Configuration for Premium Aesthetic
 st.set_page_config(
