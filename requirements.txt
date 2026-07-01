@@ -1,0 +1,52 @@
+# =============================================================================
+# Setu — Intelligent Candidate Discovery Engine
+# Python Dependencies (pinned for reproducibility)
+# =============================================================================
+
+# --- Core ---
+pyyaml>=6.0.1
+click>=8.1.7
+
+# --- Document Ingestion ---
+pdfplumber>=0.10.3
+PyMuPDF>=1.23.8
+python-docx>=1.1.0
+
+# --- OCR Fallback ---
+# paddleocr>=2.7.0        # Uncomment for OCR support (requires paddlepaddle)
+# paddlepaddle>=2.5.0     # Uncomment for OCR support
+
+# --- NLP & NER ---
+spacy>=3.7.2
+# Download model: python -m spacy download en_core_web_sm
+
+# --- Fuzzy Matching ---
+rapidfuzz>=3.6.1
+
+# --- Date Parsing ---
+python-dateutil>=2.8.2
+
+# --- Language Detection ---
+fasttext-wheel>=0.9.2
+
+# --- Transliteration ---
+indic-transliteration>=2.3.44
+
+# --- Embeddings & Similarity ---
+sentence-transformers>=2.3.1
+faiss-cpu>=1.7.4
+torch>=2.1.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+
+# --- Scoring & Export ---
+openpyxl>=3.1.2
+
+# --- Testing ---
+pytest>=7.4.3
+
+# --- Optional: LLM Narration ---
+httpx>=0.25.2
+
+# --- Utilities ---
+tqdm>=4.66.1

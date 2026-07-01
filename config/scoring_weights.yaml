@@ -1,0 +1,76 @@
+# =============================================================================
+# Scoring Weight Configuration — Setu Candidate Discovery Engine
+# =============================================================================
+# All weights MUST sum to 1.0. The scoring function enforces this constraint.
+# Adjust these weights to calibrate the importance of each scoring dimension.
+#
+# DESIGN RATIONALE:
+#   - skill (0.35): Skills match is the strongest signal for role fit
+#   - experience (0.30): Relevant experience duration + recency matters
+#   - domain (0.15): Industry/domain alignment provides context relevance
+#   - education (0.10): Degree relevance, less weight for experienced hires
+#   - project (0.10): Portfolio/project work shows practical ability
+# =============================================================================
+
+scoring_weights:
+  skill: 0.35
+  experience: 0.30
+  domain: 0.15
+  education: 0.10
+  project: 0.10
+
+# =============================================================================
+# Recency Decay Configuration
+# =============================================================================
+# Controls how much weight recent skill usage gets vs. older usage.
+# decay_half_life_years: skills used this many years ago get 50% weight
+# =============================================================================
+
+recency_decay:
+  half_life_years: 3.0
+  min_weight: 0.1  # Floor weight for very old experience
+
+# =============================================================================
+# Confidence Multiplier Penalties
+# =============================================================================
+# When a key section has low parse confidence, the overall score is reduced.
+# penalty_per_failed_section: multiplicative reduction per low-confidence section
+# confidence_threshold: sections below this confidence are considered "failed"
+# =============================================================================
+
+confidence:
+  threshold: 0.5
+  penalty_per_failed_section: 0.05
+  min_multiplier: 0.7  # Floor — never reduce score below 70%
+
+# =============================================================================
+# Skill Taxonomy Configuration
+# =============================================================================
+# proximity_threshold: minimum cosine similarity to count as a partial match
+# partial_credit_factor: how much credit a partial match gets (0-1)
+# =============================================================================
+
+taxonomy:
+  proximity_threshold: 0.55
+  partial_credit_factor: 0.6
+
+# =============================================================================
+# Embedding Configuration
+# =============================================================================
+
+embeddings:
+  model_name: "BAAI/bge-m3"
+  reranker_model: "BAAI/bge-reranker-base"
+  use_reranker: false  # Enable for higher precision (slower)
+  top_k_rerank: 20     # Candidates to re-rank per JD chunk
+  faiss_index_type: "FlatIP"  # Inner product for cosine sim on normalized vecs
+  batch_size: 32
+
+# =============================================================================
+# Pipeline Configuration
+# =============================================================================
+
+pipeline:
+  ocr_text_length_threshold: 100  # Trigger OCR if extracted text shorter than this
+  max_workers: 4                   # Parallel resume processing
+  lightweight_mode: true           # Use lightweight models for faster demo
